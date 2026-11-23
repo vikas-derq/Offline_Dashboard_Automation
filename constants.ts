@@ -14,6 +14,11 @@ export const SPEED_DOWWISE_ENDPOINT = '/v1/reports/speeds/dowwise';
 export const SPEED_ZONEWISE_ENDPOINT = '/v1/reports/speeds/zonewise';
 export const SPEED_BASIC_ENDPOINT = '/v1/reports/speeds/basic';
 export const SYSTEM_DOWNTIME_ENDPOINT = '/v1/reports/system_downtime';
+export const EVENTS_SUMMARY_ENDPOINT = '/v1/reports/events_summary';
+export const EVENTS_GROUPED_ENDPOINT = '/v1/reports/events_grouped';
+export const EVENT_COUNTS_ENDPOINT = '/v1/reports/event_counts';
+export const EVENT_COUNTS_GROUPED_ENDPOINT = '/v1/reports/event_counts_grouped';
+export const REPORTS_EXPORT_ENDPOINT = '/v1/reports/export';
 
 export function getBaseUrlByFeature(_featureName?: string): string {
   return process.env.BASE_API_URL || '';
