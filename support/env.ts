@@ -23,5 +23,8 @@ export const ENV_CONFIG = {
   feClientKey: values.get('FE_CLIENT_KEY')?.toString() || '',
   customerEmail: values.get('CUSTOMER_EMAIL')?.toString() || '',
   customerPassword: values.get('CUSTOMER_PASSWORD')?.toString() || '',
+  testDataStartDate: values.get('TEST_DATA_START_DATE')?.toString() || '',
+  testDataEndDate: values.get('TEST_DATA_END_DATE')?.toString() || '',
+  testDataDay: values.get('TEST_DATA_DAY')?.toString() || '',
   timeout: Number(values.get('TIMEOUT') || 40000)
 };

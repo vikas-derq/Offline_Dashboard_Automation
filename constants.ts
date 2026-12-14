@@ -19,6 +19,10 @@ export const EVENTS_GROUPED_ENDPOINT = '/v1/reports/events_grouped';
 export const EVENT_COUNTS_ENDPOINT = '/v1/reports/event_counts';
 export const EVENT_COUNTS_GROUPED_ENDPOINT = '/v1/reports/event_counts_grouped';
 export const REPORTS_EXPORT_ENDPOINT = '/v1/reports/export';
+export const EVENTS_REPORT_ENDPOINT = '/v1/reports/events';
+export const EVENTS_EXPORT_ENDPOINT = '/v1/reports/events_export';
+export const AGGREGATED_COUNTS_EXPORT_ENDPOINT = '/v1/reports/aggregated_counts_export';
+export const COUNTS_EXPORT_ENDPOINT = '/v1/reports/counts_export';
 
 export function getBaseUrlByFeature(_featureName?: string): string {
   return process.env.BASE_API_URL || '';

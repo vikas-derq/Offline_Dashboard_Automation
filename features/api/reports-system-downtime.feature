@@ -7,8 +7,8 @@ Feature: System downtime report API
   Scenario: Valid request returns hourly downtime entries by default
     When I request system downtime with the following query parameters:
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-08-24T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
     Then the response status should be 200
     And the response body's meta.grouping.timezone should be "UTC"
     And the response body's meta.grouping.aggregation_interval should be 60
@@ -19,8 +19,8 @@ Feature: System downtime report API
   Scenario: A lowercase interval query parameter changes the bucket granularity
     When I request system downtime with the following query parameters:
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-08-24T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | interval             | 15                         |
     Then the response status should be 200
     And the response body's meta.grouping.aggregation_interval should be 15
@@ -29,8 +29,8 @@ Feature: System downtime report API
   Scenario: A capitalized Interval query parameter is silently ignored
     When I request system downtime with the following query parameters:
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-08-24T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | Interval             | 15                         |
     Then the response status should be 200
     And the response body's meta.grouping.aggregation_interval should be 60
@@ -38,8 +38,8 @@ Feature: System downtime report API
   Scenario: An explicit timezone is honored
     When I request system downtime with the following query parameters:
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-08-24T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | timezone             | America/New_York            |
     Then the response status should be 200
     And the response body's meta.grouping.timezone should be "America/New_York"
@@ -48,15 +48,15 @@ Feature: System downtime report API
   Scenario: An invalid timezone is rejected
     When I request system downtime with the following query parameters:
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-08-24T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | timezone             | Not/AZone                    |
     Then the response status should be 422
 
   Scenario: Missing sid is rejected
     When I request system downtime with the following query parameters:
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-08-24T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
     Then the response status should be 422
 
   # Note: unlike every other report endpoint, the sid value itself is not validated here -
@@ -64,21 +64,21 @@ Feature: System downtime report API
   Scenario: An unknown sid still succeeds since its value is not validated
     When I request system downtime with the following query parameters:
       | sid                  | site-000                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-08-24T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
     Then the response status should be 200
     And the response body should contain downtime entries
 
   Scenario: Missing start timestamp is rejected
     When I request system downtime with the following query parameters:
       | sid                  | site-247                  |
-      | timestamp[end]       | 2026-08-24T23:59:59       |
+      | timestamp[end]       | {{END}}       |
     Then the response status should be 422
 
   Scenario: Missing end timestamp is rejected
     When I request system downtime with the following query parameters:
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
+      | timestamp[start]     | {{START}}       |
     Then the response status should be 422
 
   Scenario: Missing X-Customer-API-Key header is rejected

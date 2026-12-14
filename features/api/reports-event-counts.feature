@@ -100,8 +100,8 @@ Feature: Event counts report API
   Scenario: Filtering by a timestamp range succeeds
     When I request event counts with the following query parameters:
       | sid                | site-247              |
-      | timestamp[start]    | 2026-08-22T00:00:00   |
-      | timestamp[end]      | 2026-09-27T23:59:59   |
+      | timestamp[start]    | {{START}}   |
+      | timestamp[end]      | {{END}}   |
     Then the response status should be 200
 
   Scenario: Pagination with per_page limits the returned records

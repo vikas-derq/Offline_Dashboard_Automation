@@ -2,11 +2,12 @@ import { DataTable, Then, When } from '@cucumber/cucumber';
 import assert from 'node:assert/strict';
 import { SYSTEM_DOWNTIME_ENDPOINT } from '../../constants';
 import { ENV_CONFIG } from '../../support/env';
+import { resolveTestData } from '../../support/testData';
 import { CustomWorld } from '../../support/world';
 
 function buildQuery(params: Record<string, string>): string {
   return Object.entries(params)
-    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+    .map(([key, value]) => `${key}=${encodeURIComponent(resolveTestData(value))}`)
     .join('&');
 }
 
@@ -20,8 +21,8 @@ function authHeaders(world: CustomWorld): Record<string, string> {
 
 const VALID_QUERY_PARAMS: Record<string, string> = {
   sid: 'site-247',
-  'timestamp[start]': '2026-08-22T00:00:00',
-  'timestamp[end]': '2026-08-24T23:59:59'
+  'timestamp[start]': '{{START}}',
+  'timestamp[end]': '{{END}}'
 };
 
 async function systemDowntime(world: CustomWorld, params: Record<string, string>, headers: Record<string, string>): Promise<void> {

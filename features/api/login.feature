@@ -9,25 +9,25 @@ Feature: Customer login API
     Then the response status should be 200
 
   Scenario: Invalid credentials are rejected
-    When I send a login request with email "user@derq.com" and password "wrong-password"
+    When I send a login request with email "testuser@derq.com" and password "wrong-password"
     Then the response status should be 401
 
   Scenario: Unknown email is rejected
-    When I send a login request with email "nobody-here@example.com" and password "123456"
+    When I send a login request with email "nobody-here@example.com" and password "test123"
     Then the response status should be 401
 
   Scenario: Malformed email format is rejected
-    When I send a login request with email "not-an-email" and password "123456"
+    When I send a login request with email "not-an-email" and password "test123"
     Then the response status should be 401
 
   Scenario: Missing password is rejected
     When I send a login request with the following details:
-      | email | user@derq.com |
+      | email | testuser@derq.com |
     Then the response status should be 401
 
   Scenario: Missing email is rejected
     When I send a login request with the following details:
-      | password | 123456 |
+      | password | test123 |
     Then the response status should be 401
 
   Scenario: Empty request body is rejected

@@ -2,11 +2,12 @@ import { DataTable, Then, When } from '@cucumber/cucumber';
 import assert from 'node:assert/strict';
 import { CLASSWISE_COUNTS_ENDPOINT } from '../../constants';
 import { ENV_CONFIG } from '../../support/env';
+import { resolveTestData } from '../../support/testData';
 import { CustomWorld } from '../../support/world';
 
 function buildQuery(params: Record<string, string>): string {
   return Object.entries(params)
-    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+    .map(([key, value]) => `${key}=${encodeURIComponent(resolveTestData(value))}`)
     .join('&');
 }
 
@@ -21,9 +22,9 @@ function authHeaders(world: CustomWorld): Record<string, string> {
 const VALID_QUERY_PARAMS: Record<string, string> = {
   group_by: 'day',
   class_type: 'vehicle',
-  sid: 'site-481',
-  'timestamp[start]': '2026-06-01T01:01:00',
-  'timestamp[end]': '2026-06-10T01:01:00'
+  sid: 'site-247',
+  'timestamp[start]': '{{START}}',
+  'timestamp[end]': '{{END}}'
 };
 
 async function classwiseCounts(world: CustomWorld, params: Record<string, string>, headers: Record<string, string>): Promise<void> {

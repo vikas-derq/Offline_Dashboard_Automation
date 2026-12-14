@@ -7,8 +7,8 @@ Feature: Daywise counts report API
   Scenario: Valid request without a class_type filter returns counts per day
     When I request daywise counts with the following query parameters:
       | sid                  | site-247              |
-      | timestamp[start]     | 2026-08-20T01:01:00   |
-      | timestamp[end]       | 2026-08-22T01:01:00   |
+      | timestamp[start]     | {{START}}   |
+      | timestamp[end]       | {{END}}   |
       | timezone             | America/New_York       |
     Then the response status should be 200
     And the response body's meta.grouping.timezone should be "America/New_York"
@@ -18,8 +18,8 @@ Feature: Daywise counts report API
     When I request daywise counts with the following query parameters:
       | class_type[]        | pedestrian             |
       | sid                  | site-247               |
-      | timestamp[start]     | 2026-08-20T01:01:00    |
-      | timestamp[end]       | 2026-08-22T01:01:00    |
+      | timestamp[start]     | {{START}}    |
+      | timestamp[end]       | {{END}}    |
       | timezone             | America/New_York        |
     Then the response status should be 200
     And the response body's meta.grouping.timezone should be "America/New_York"
@@ -29,8 +29,8 @@ Feature: Daywise counts report API
     When I request daywise counts with the following query parameters:
       | class_type[]        | pedestrian             |
       | sid                  | site-247               |
-      | timestamp[start]     | 2026-08-20T01:01:00    |
-      | timestamp[end]       | 2026-08-22T01:01:00    |
+      | timestamp[start]     | {{START}}    |
+      | timestamp[end]       | {{END}}    |
     Then the response status should be 200
     And the response body's meta.grouping.timezone should be "utc"
     And the response body should contain day entries
@@ -39,8 +39,8 @@ Feature: Daywise counts report API
     When I request daywise counts with the following query parameters:
       | class_type[]        | pedestrian             |
       | sid                  | site-247               |
-      | timestamp[start]     | 2026-08-20T01:01:00    |
-      | timestamp[end]       | 2026-08-22T01:01:00    |
+      | timestamp[start]     | {{START}}    |
+      | timestamp[end]       | {{END}}    |
       | timezone             | America/New_York        |
       | zone_id[]            | Zone_1                  |
     Then the response status should be 200
@@ -51,8 +51,8 @@ Feature: Daywise counts report API
     When I request daywise counts with the following query parameters:
       | class_type[]        | pedestrian             |
       | sid                  | site-247               |
-      | timestamp[start]     | 2026-08-20T01:01:00    |
-      | timestamp[end]       | 2026-08-22T01:01:00    |
+      | timestamp[start]     | {{START}}    |
+      | timestamp[end]       | {{END}}    |
       | zone_id[]            | Zone_1                  |
     Then the response status should be 200
     And the response body's meta.grouping.timezone should be "utc"
@@ -62,7 +62,7 @@ Feature: Daywise counts report API
     When I request daywise counts with the following query parameters:
       | class_type[]        | pedestrian             |
       | sid                  | site-247               |
-      | timestamp[start]     | 2026-08-20T01:01:00    |
+      | timestamp[start]     | {{START}}    |
       | timezone             | America/New_York        |
     Then the response status should be 422
 
@@ -70,15 +70,15 @@ Feature: Daywise counts report API
     When I request daywise counts with the following query parameters:
       | class_type[]        | pedestrian             |
       | sid                  | site-247               |
-      | timestamp[end]       | 2026-08-22T01:01:00    |
+      | timestamp[end]       | {{END}}    |
       | timezone             | America/New_York        |
     Then the response status should be 422
 
   Scenario: Missing sid is rejected
     When I request daywise counts with the following query parameters:
       | class_type[]        | pedestrian             |
-      | timestamp[start]     | 2026-08-20T01:01:00    |
-      | timestamp[end]       | 2026-08-22T01:01:00    |
+      | timestamp[start]     | {{START}}    |
+      | timestamp[end]       | {{END}}    |
       | timezone             | America/New_York        |
     Then the response status should be 422
 
@@ -86,24 +86,24 @@ Feature: Daywise counts report API
     When I request daywise counts with the following query parameters:
       | class_type[]        | pedestrian             |
       | sid                  |                         |
-      | timestamp[start]     | 2026-08-20T01:01:00    |
-      | timestamp[end]       | 2026-08-22T01:01:00    |
+      | timestamp[start]     | {{START}}    |
+      | timestamp[end]       | {{END}}    |
     Then the response status should be 422
 
   Scenario: Unknown sid is rejected
     When I request daywise counts with the following query parameters:
       | class_type[]        | pedestrian             |
       | sid                  | site-000                |
-      | timestamp[start]     | 2026-08-20T01:01:00    |
-      | timestamp[end]       | 2026-08-22T01:01:00    |
+      | timestamp[start]     | {{START}}    |
+      | timestamp[end]       | {{END}}    |
     Then the response status should be 422
 
   Scenario: An invalid timezone is rejected
     When I request daywise counts with the following query parameters:
       | class_type[]        | pedestrian             |
       | sid                  | site-247               |
-      | timestamp[start]     | 2026-08-20T01:01:00    |
-      | timestamp[end]       | 2026-08-22T01:01:00    |
+      | timestamp[start]     | {{START}}    |
+      | timestamp[end]       | {{END}}    |
       | timezone             | Not/AZone                |
     Then the response status should be 422
 

@@ -2,11 +2,12 @@ import { DataTable, Then, When } from '@cucumber/cucumber';
 import assert from 'node:assert/strict';
 import { SPEED_DOWWISE_ENDPOINT } from '../../constants';
 import { ENV_CONFIG } from '../../support/env';
+import { resolveTestData } from '../../support/testData';
 import { CustomWorld } from '../../support/world';
 
 function buildQuery(params: Record<string, string>): string {
   return Object.entries(params)
-    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+    .map(([key, value]) => `${key}=${encodeURIComponent(resolveTestData(value))}`)
     .join('&');
 }
 
@@ -21,8 +22,8 @@ function authHeaders(world: CustomWorld): Record<string, string> {
 const VALID_QUERY_PARAMS: Record<string, string> = {
   'class_type[]': 'vehicle',
   sid: 'site-247',
-  'timestamp[start]': '2026-09-22T00:00:00',
-  'timestamp[end]': '2026-09-27T23:59:59',
+  'timestamp[start]': '{{START}}',
+  'timestamp[end]': '{{END}}',
   timezone: 'America/New_York',
   speed_unit: 'kph',
   speed_buckets: '10,15'
@@ -68,12 +69,15 @@ Then('the response body should contain speed bucket entries', async function (th
   }
 });
 
-Then('the response body should contain one zero-value entry per day', async function (this: CustomWorld) {
+// One placeholder per day of the week the range covers (in the requested timezone), so the
+// count depends on the date window rather than always being 7.
+Then('the response body should contain one zero-value entry per day of the week in range', async function (this: CustomWorld) {
   const body = (await this.response?.json()) as { data?: SpeedBucketEntry[]; meta?: { total_groups?: number } };
-  assert.ok(Array.isArray(body?.data), 'expected "data" to be an array');
-  assert.equal(body.data!.length, 7);
-  assert.equal(body?.meta?.total_groups, 7);
-  for (const entry of body.data!) {
+  assert.ok(Array.isArray(body?.data) && body.data.length >= 1 && body.data.length <= 7, 'expected between 1 and 7 entries');
+  assert.equal(body.meta?.total_groups, body.data.length);
+  const days = body.data.map((entry) => entry.group_value?.dow);
+  assert.equal(new Set(days).size, days.length, 'expected one entry per day of the week');
+  for (const entry of body.data) {
     assert.equal(entry.group_value?.bucket, 0);
     assert.equal(entry.aggregation_value, 0);
   }

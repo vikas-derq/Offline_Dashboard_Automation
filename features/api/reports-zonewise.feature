@@ -8,8 +8,8 @@ Feature: Zonewise counts report API
     When I request zonewise counts with the following query parameters:
       | class_type[]        | vehicle                |
       | sid                  | site-247                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | America/New_York         |
       | time_interval        | 5                        |
     Then the response status should be 200
@@ -20,8 +20,8 @@ Feature: Zonewise counts report API
     When I request zonewise counts with the following query parameters:
       | class_type[]        | vehicle                |
       | sid                  | site-247                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | America/New_York         |
       | time_interval        | 5                        |
       | zone_id[]            | Zone_1                   |
@@ -33,8 +33,8 @@ Feature: Zonewise counts report API
     When I request zonewise counts with the following query parameters:
       | class_type[]        | vehicle                |
       | sid                  | site-247                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | time_interval        | 5                        |
     Then the response status should be 200
     And the response body's meta.grouping.timezone should be "utc"
@@ -44,8 +44,8 @@ Feature: Zonewise counts report API
     When I request zonewise counts with the following query parameters:
       | class_type[]        | vehicle                |
       | sid                  | site-247                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | America/New_York         |
     Then the response status should be 200
     And the response body should contain zone entries without an interval breakdown
@@ -54,8 +54,8 @@ Feature: Zonewise counts report API
     When I request zonewise counts with the following query parameters:
       | class_type[]        | vehicle                |
       | sid                  | site-247                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | America/New_York         |
       | time_interval        | 7                        |
     Then the response status should be 422
@@ -63,8 +63,8 @@ Feature: Zonewise counts report API
   Scenario: Missing sid is rejected
     When I request zonewise counts with the following query parameters:
       | class_type[]        | vehicle                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | America/New_York         |
       | time_interval        | 5                        |
     Then the response status should be 422
@@ -73,8 +73,8 @@ Feature: Zonewise counts report API
     When I request zonewise counts with the following query parameters:
       | class_type[]        | vehicle                |
       | sid                  | site-000                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | America/New_York         |
       | time_interval        | 5                        |
     Then the response status should be 422
@@ -83,7 +83,7 @@ Feature: Zonewise counts report API
     When I request zonewise counts with the following query parameters:
       | class_type[]        | vehicle                |
       | sid                  | site-247                |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | America/New_York         |
       | time_interval        | 5                        |
     Then the response status should be 422
@@ -92,7 +92,7 @@ Feature: Zonewise counts report API
     When I request zonewise counts with the following query parameters:
       | class_type[]        | vehicle                |
       | sid                  | site-247                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
+      | timestamp[start]     | {{START}}     |
       | timezone             | America/New_York         |
       | time_interval        | 5                        |
     Then the response status should be 422
@@ -101,8 +101,8 @@ Feature: Zonewise counts report API
     When I request zonewise counts with the following query parameters:
       | class_type[]        | vehicle                |
       | sid                  | site-247                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | Not/AZone                 |
       | time_interval        | 5                        |
     Then the response status should be 422

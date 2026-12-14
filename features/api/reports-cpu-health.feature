@@ -7,32 +7,32 @@ Feature: CPU health summary report API
   Scenario: Valid request returns CPU health entries
     When I request the cpu health summary with the following query parameters:
       | sid                  | site-247                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | America/New_York         |
     Then the response status should be 200
     And the response body should contain cpu health entries
 
   Scenario: Missing sid is rejected
     When I request the cpu health summary with the following query parameters:
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | America/New_York         |
     Then the response status should be 422
 
   Scenario: An empty sid value is rejected
     When I request the cpu health summary with the following query parameters:
       | sid                  |                          |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | America/New_York         |
     Then the response status should be 422
 
   Scenario: Unknown sid returns an empty result instead of an error
     When I request the cpu health summary with the following query parameters:
       | sid                  | site-000                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | America/New_York         |
     Then the response status should be 200
     And the response body should have no cpu health entries
@@ -40,7 +40,7 @@ Feature: CPU health summary report API
   Scenario: Missing start timestamp still succeeds since it is not required for this endpoint
     When I request the cpu health summary with the following query parameters:
       | sid                  | site-247                |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | America/New_York         |
     Then the response status should be 200
     And the response body should contain cpu health entries
@@ -48,7 +48,7 @@ Feature: CPU health summary report API
   Scenario: Missing end timestamp still succeeds since it is not required for this endpoint
     When I request the cpu health summary with the following query parameters:
       | sid                  | site-247                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
+      | timestamp[start]     | {{START}}     |
       | timezone             | America/New_York         |
     Then the response status should be 200
     And the response body should contain cpu health entries
@@ -63,8 +63,8 @@ Feature: CPU health summary report API
   Scenario: An invalid timezone is rejected
     When I request the cpu health summary with the following query parameters:
       | sid                  | site-247                |
-      | timestamp[start]     | 2026-08-20T01:01:00     |
-      | timestamp[end]       | 2026-08-22T01:01:00     |
+      | timestamp[start]     | {{START}}     |
+      | timestamp[end]       | {{END}}     |
       | timezone             | Not/AZone                 |
     Then the response status should be 422
 

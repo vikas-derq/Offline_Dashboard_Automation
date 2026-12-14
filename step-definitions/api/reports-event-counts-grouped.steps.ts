@@ -1,11 +1,12 @@
 import { DataTable, When } from '@cucumber/cucumber';
 import { EVENT_COUNTS_GROUPED_ENDPOINT } from '../../constants';
 import { ENV_CONFIG } from '../../support/env';
+import { resolveTestData } from '../../support/testData';
 import { CustomWorld } from '../../support/world';
 
 function buildQuery(params: Record<string, string>): string {
   return Object.entries(params)
-    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+    .map(([key, value]) => `${key}=${encodeURIComponent(resolveTestData(value))}`)
     .join('&');
 }
 

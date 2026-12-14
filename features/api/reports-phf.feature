@@ -8,8 +8,8 @@ Feature: Peak-hour-factor (PHF) counts report API
     When I request phf counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-08-22T00:00:00      |
-      | timestamp[end]       | 2026-08-22T23:59:59      |
+      | timestamp[start]     | {{DAY}}T00:00:00      |
+      | timestamp[end]       | {{DAY}}T23:59:59      |
       | timezone             | America/New_York          |
     Then the response status should be 200
     And the response body's meta.grouping.timezone should be "America/New_York"
@@ -19,8 +19,8 @@ Feature: Peak-hour-factor (PHF) counts report API
     When I request phf counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-08-22T00:00:00      |
-      | timestamp[end]       | 2026-08-22T23:59:59      |
+      | timestamp[start]     | {{DAY}}T00:00:00      |
+      | timestamp[end]       | {{DAY}}T23:59:59      |
       | timezone             | America/New_York          |
       | zone_id[]            | Zone_1                    |
     Then the response status should be 200
@@ -29,8 +29,8 @@ Feature: Peak-hour-factor (PHF) counts report API
   Scenario: Default class_type still succeeds since it defaults to all vehicle classes
     When I request phf counts with the following query parameters:
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-08-22T00:00:00      |
-      | timestamp[end]       | 2026-08-22T23:59:59      |
+      | timestamp[start]     | {{DAY}}T00:00:00      |
+      | timestamp[end]       | {{DAY}}T23:59:59      |
       | timezone             | America/New_York          |
     Then the response status should be 200
     And the response body should contain approach movement entries
@@ -39,8 +39,8 @@ Feature: Peak-hour-factor (PHF) counts report API
     When I request phf counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-08-22T00:00:00      |
-      | timestamp[end]       | 2026-08-22T23:59:59      |
+      | timestamp[start]     | {{DAY}}T00:00:00      |
+      | timestamp[end]       | {{DAY}}T23:59:59      |
     Then the response status should be 200
     And the response body's meta.grouping.timezone should be "utc"
     And the response body should contain approach movement entries
@@ -49,8 +49,8 @@ Feature: Peak-hour-factor (PHF) counts report API
     When I request phf counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-08-22T00:00:00      |
-      | timestamp[end]       | 2026-08-23T23:59:59      |
+      | timestamp[start]     | {{DAY}}T00:00:00      |
+      | timestamp[end]       | {{NEXT_DAY}}T23:59:59      |
       | zone_id[]            | Zone_1                    |
     Then the response status should be 422
 
@@ -58,8 +58,8 @@ Feature: Peak-hour-factor (PHF) counts report API
     When I request phf counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-08-22T00:00:00      |
-      | timestamp[end]       | 2026-08-23T23:59:59      |
+      | timestamp[start]     | {{DAY}}T00:00:00      |
+      | timestamp[end]       | {{NEXT_DAY}}T23:59:59      |
       | timezone             | America/New_York          |
       | zone_id[]            | Zone_1                    |
     Then the response status should be 422
@@ -67,16 +67,16 @@ Feature: Peak-hour-factor (PHF) counts report API
   Scenario: A partial (half) day range is rejected
     When I request phf counts with the following query parameters:
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-08-22T00:00:00      |
-      | timestamp[end]       | 2026-08-22T12:00:00      |
+      | timestamp[start]     | {{DAY}}T00:00:00      |
+      | timestamp[end]       | {{DAY}}T12:00:00      |
       | timezone             | America/New_York          |
     Then the response status should be 422
 
   Scenario: Missing sid is rejected
     When I request phf counts with the following query parameters:
       | class_type[]        | vehicle                  |
-      | timestamp[start]     | 2026-08-22T00:00:00      |
-      | timestamp[end]       | 2026-08-22T23:59:59      |
+      | timestamp[start]     | {{DAY}}T00:00:00      |
+      | timestamp[end]       | {{DAY}}T23:59:59      |
       | timezone             | America/New_York          |
     Then the response status should be 422
 
@@ -84,8 +84,8 @@ Feature: Peak-hour-factor (PHF) counts report API
     When I request phf counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-000                 |
-      | timestamp[start]     | 2026-08-22T00:00:00      |
-      | timestamp[end]       | 2026-08-22T23:59:59      |
+      | timestamp[start]     | {{DAY}}T00:00:00      |
+      | timestamp[end]       | {{DAY}}T23:59:59      |
       | timezone             | America/New_York          |
     Then the response status should be 422
 
@@ -93,7 +93,7 @@ Feature: Peak-hour-factor (PHF) counts report API
     When I request phf counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[end]       | 2026-08-22T23:59:59      |
+      | timestamp[end]       | {{DAY}}T23:59:59      |
       | timezone             | America/New_York          |
     Then the response status should be 422
 
@@ -101,7 +101,7 @@ Feature: Peak-hour-factor (PHF) counts report API
     When I request phf counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-08-22T00:00:00      |
+      | timestamp[start]     | {{DAY}}T00:00:00      |
       | timezone             | America/New_York          |
     Then the response status should be 422
 
@@ -109,8 +109,8 @@ Feature: Peak-hour-factor (PHF) counts report API
     When I request phf counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-08-22T00:00:00      |
-      | timestamp[end]       | 2026-08-22T23:59:59      |
+      | timestamp[start]     | {{DAY}}T00:00:00      |
+      | timestamp[end]       | {{DAY}}T23:59:59      |
       | timezone             | Not/AZone                  |
     Then the response status should be 422
 

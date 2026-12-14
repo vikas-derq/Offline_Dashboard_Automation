@@ -8,8 +8,8 @@ Feature: Day-of-week-wise (dowwise) counts report API
     When I request dowwise counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-09-22T00:00:00      |
-      | timestamp[end]       | 2026-09-27T23:59:59      |
+      | timestamp[start]     | {{START}}      |
+      | timestamp[end]       | {{END}}      |
       | timezone             | America/New_York          |
       | time_interval        | 5                         |
     Then the response status should be 200
@@ -20,8 +20,8 @@ Feature: Day-of-week-wise (dowwise) counts report API
     When I request dowwise counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-09-22T00:00:00      |
-      | timestamp[end]       | 2026-09-27T23:59:59      |
+      | timestamp[start]     | {{START}}      |
+      | timestamp[end]       | {{END}}      |
       | timezone             | America/New_York          |
       | time_interval        | 5                         |
       | zone_id[]            | Zone_1                    |
@@ -32,8 +32,8 @@ Feature: Day-of-week-wise (dowwise) counts report API
     When I request dowwise counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-09-22T00:00:00      |
-      | timestamp[end]       | 2026-09-27T23:59:59      |
+      | timestamp[start]     | {{START}}      |
+      | timestamp[end]       | {{END}}      |
       | time_interval        | 5                         |
     Then the response status should be 200
     And the response body's meta.grouping.timezone should be "utc"
@@ -42,8 +42,8 @@ Feature: Day-of-week-wise (dowwise) counts report API
   Scenario: Default class_type still succeeds since it is optional
     When I request dowwise counts with the following query parameters:
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-09-22T00:00:00      |
-      | timestamp[end]       | 2026-09-27T23:59:59      |
+      | timestamp[start]     | {{START}}      |
+      | timestamp[end]       | {{END}}      |
       | timezone             | America/New_York          |
       | time_interval        | 5                         |
     Then the response status should be 200
@@ -53,8 +53,8 @@ Feature: Day-of-week-wise (dowwise) counts report API
     When I request dowwise counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-09-22T00:00:00      |
-      | timestamp[end]       | 2026-09-27T23:59:59      |
+      | timestamp[start]     | {{START}}      |
+      | timestamp[end]       | {{END}}      |
       | timezone             | America/New_York          |
     Then the response status should be 422
 
@@ -62,8 +62,8 @@ Feature: Day-of-week-wise (dowwise) counts report API
     When I request dowwise counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-09-22T00:00:00      |
-      | timestamp[end]       | 2026-09-27T23:59:59      |
+      | timestamp[start]     | {{START}}      |
+      | timestamp[end]       | {{END}}      |
       | timezone             | America/New_York          |
       | time_interval        | 7                         |
     Then the response status should be 422
@@ -71,8 +71,8 @@ Feature: Day-of-week-wise (dowwise) counts report API
   Scenario: Missing sid is rejected
     When I request dowwise counts with the following query parameters:
       | class_type[]        | vehicle                  |
-      | timestamp[start]     | 2026-09-22T00:00:00      |
-      | timestamp[end]       | 2026-09-27T23:59:59      |
+      | timestamp[start]     | {{START}}      |
+      | timestamp[end]       | {{END}}      |
       | timezone             | America/New_York          |
       | time_interval        | 5                         |
     Then the response status should be 422
@@ -81,8 +81,8 @@ Feature: Day-of-week-wise (dowwise) counts report API
     When I request dowwise counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-000                 |
-      | timestamp[start]     | 2026-09-22T00:00:00      |
-      | timestamp[end]       | 2026-09-27T23:59:59      |
+      | timestamp[start]     | {{START}}      |
+      | timestamp[end]       | {{END}}      |
       | timezone             | America/New_York          |
       | time_interval        | 5                         |
     Then the response status should be 422
@@ -91,7 +91,7 @@ Feature: Day-of-week-wise (dowwise) counts report API
     When I request dowwise counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[end]       | 2026-09-27T23:59:59      |
+      | timestamp[end]       | {{END}}      |
       | timezone             | America/New_York          |
       | time_interval        | 5                         |
     Then the response status should be 422
@@ -100,7 +100,7 @@ Feature: Day-of-week-wise (dowwise) counts report API
     When I request dowwise counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-09-22T00:00:00      |
+      | timestamp[start]     | {{START}}      |
       | timezone             | America/New_York          |
       | time_interval        | 5                         |
     Then the response status should be 422
@@ -109,8 +109,8 @@ Feature: Day-of-week-wise (dowwise) counts report API
     When I request dowwise counts with the following query parameters:
       | class_type[]        | vehicle                  |
       | sid                  | site-247                 |
-      | timestamp[start]     | 2026-09-22T00:00:00      |
-      | timestamp[end]       | 2026-09-27T23:59:59      |
+      | timestamp[start]     | {{START}}      |
+      | timestamp[end]       | {{END}}      |
       | timezone             | Not/AZone                   |
       | time_interval        | 5                         |
     Then the response status should be 422

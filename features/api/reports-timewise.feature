@@ -8,8 +8,8 @@ Feature: Timewise counts report API
     When I request timewise counts with the following query parameters:
       | class_type[]        | pedestrian            |
       | sid                  | site-247              |
-      | timestamp[start]     | 2026-08-20T01:01:00   |
-      | timestamp[end]       | 2026-08-22T01:01:00   |
+      | timestamp[start]     | {{START}}   |
+      | timestamp[end]       | {{END}}   |
       | time_interval        | 5                      |
     Then the response status should be 200
     And the response body should have timewise counts metadata for a time interval of 5
@@ -19,8 +19,8 @@ Feature: Timewise counts report API
     When I request timewise counts with the following query parameters:
       | class_type[]        | pedestrian            |
       | sid                  | site-247              |
-      | timestamp[start]     | 2026-08-20T01:01:00   |
-      | timestamp[end]       | 2026-08-22T01:01:00   |
+      | timestamp[start]     | {{START}}   |
+      | timestamp[end]       | {{END}}   |
       | time_interval        | 60                     |
     Then the response status should be 200
     And the response body should have timewise counts metadata for a time interval of 60
@@ -29,25 +29,25 @@ Feature: Timewise counts report API
   Scenario: Missing time_interval is rejected
     When I request timewise counts with the following query parameters:
       | class_type[]        | pedestrian            |
-      | sid                  | site-481              |
-      | timestamp[start]     | 2026-06-01T01:01:00   |
-      | timestamp[end]       | 2026-06-30T01:01:00   |
+      | sid                  | site-247              |
+      | timestamp[start]     | {{START}}   |
+      | timestamp[end]       | {{END}}   |
     Then the response status should be 422
 
   Scenario: Invalid time_interval value is rejected
     When I request timewise counts with the following query parameters:
       | class_type[]        | pedestrian            |
-      | sid                  | site-481              |
-      | timestamp[start]     | 2026-06-01T01:01:00   |
-      | timestamp[end]       | 2026-06-30T01:01:00   |
+      | sid                  | site-247              |
+      | timestamp[start]     | {{START}}   |
+      | timestamp[end]       | {{END}}   |
       | time_interval        | 7                      |
     Then the response status should be 422
 
   Scenario: Missing sid is rejected
     When I request timewise counts with the following query parameters:
       | class_type[]        | pedestrian            |
-      | timestamp[start]     | 2026-06-01T01:01:00   |
-      | timestamp[end]       | 2026-06-30T01:01:00   |
+      | timestamp[start]     | {{START}}   |
+      | timestamp[end]       | {{END}}   |
       | time_interval        | 5                      |
     Then the response status should be 422
 
@@ -55,24 +55,24 @@ Feature: Timewise counts report API
     When I request timewise counts with the following query parameters:
       | class_type[]        | pedestrian            |
       | sid                  | site-000              |
-      | timestamp[start]     | 2026-06-01T01:01:00   |
-      | timestamp[end]       | 2026-06-30T01:01:00   |
+      | timestamp[start]     | {{START}}   |
+      | timestamp[end]       | {{END}}   |
       | time_interval        | 5                      |
     Then the response status should be 422
 
   Scenario: Missing start timestamp is rejected
     When I request timewise counts with the following query parameters:
       | class_type[]        | pedestrian            |
-      | sid                  | site-481              |
-      | timestamp[end]       | 2026-06-30T01:01:00   |
+      | sid                  | site-247              |
+      | timestamp[end]       | {{END}}   |
       | time_interval        | 5                      |
     Then the response status should be 422
 
   Scenario: Missing end timestamp is rejected
     When I request timewise counts with the following query parameters:
       | class_type[]        | pedestrian            |
-      | sid                  | site-481              |
-      | timestamp[start]     | 2026-06-01T01:01:00   |
+      | sid                  | site-247              |
+      | timestamp[start]     | {{START}}   |
       | time_interval        | 5                      |
     Then the response status should be 422
 
@@ -87,8 +87,8 @@ Feature: Timewise counts report API
   Scenario: Missing class_type still succeeds since it is optional
     When I request timewise counts with the following query parameters:
       | sid                  | site-247              |
-      | timestamp[start]     | 2026-08-20T01:01:00   |
-      | timestamp[end]       | 2026-08-22T01:01:00   |
+      | timestamp[start]     | {{START}}   |
+      | timestamp[end]       | {{END}}   |
       | time_interval        | 5                      |
     Then the response status should be 200
     And the response body should contain time bucket entries
@@ -97,8 +97,8 @@ Feature: Timewise counts report API
     When I request timewise counts with the following query parameters:
       | class_type[]        | pedestrian            |
       | sid                  | site-247              |
-      | timestamp[start]     | 2026-08-20T01:01:00   |
-      | timestamp[end]       | 2026-08-22T01:01:00   |
+      | timestamp[start]     | {{START}}   |
+      | timestamp[end]       | {{END}}   |
       | time_interval        | 5                      |
       | timezone             | Asia/Dubai             |
     Then the response status should be 200
@@ -109,8 +109,8 @@ Feature: Timewise counts report API
     When I request timewise counts with the following query parameters:
       | class_type[]        | pedestrian            |
       | sid                  | site-247              |
-      | timestamp[start]     | 2026-08-20T01:01:00   |
-      | timestamp[end]       | 2026-08-22T01:01:00   |
+      | timestamp[start]     | {{START}}   |
+      | timestamp[end]       | {{END}}   |
       | time_interval        | 5                      |
       | timezone             | Not/AZone              |
     Then the response status should be 422
@@ -119,8 +119,8 @@ Feature: Timewise counts report API
     When I request timewise counts with the following query parameters:
       | class_type[]        | pedestrian            |
       | sid                  | site-247              |
-      | timestamp[start]     | 2026-08-20T01:01:00   |
-      | timestamp[end]       | 2026-08-22T01:01:00   |
+      | timestamp[start]     | {{START}}   |
+      | timestamp[end]       | {{END}}   |
       | time_interval        | 5                      |
       | zone_id[]            | ZONE_DOES_NOT_EXIST    |
     Then the response status should be 200

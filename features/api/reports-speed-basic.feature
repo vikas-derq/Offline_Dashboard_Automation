@@ -8,8 +8,8 @@ Feature: Basic speed distribution report API
     When I request speed basic with the following query parameters:
       | class_type[]        | vehicle                   |
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-09-27T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | timezone             | America/New_York           |
       | speed_unit           | kph                        |
       | speed_buckets        | 10,15                      |
@@ -21,8 +21,8 @@ Feature: Basic speed distribution report API
     When I request speed basic with the following query parameters:
       | class_type[]        | vehicle                   |
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-09-27T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | timezone             | America/New_York           |
       | speed_unit           | kph                        |
       | speed_buckets        | 10,15                      |
@@ -34,8 +34,8 @@ Feature: Basic speed distribution report API
     When I request speed basic with the following query parameters:
       | class_type[]        | vehicle                   |
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-09-27T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | timezone             | America/New_York           |
     Then the response status should be 200
     And the response body should contain basic speed bucket entries
@@ -44,8 +44,8 @@ Feature: Basic speed distribution report API
     When I request speed basic with the following query parameters:
       | class_type[]        | vehicle                   |
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-09-27T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | speed_unit           | kph                        |
       | speed_buckets        | 10,15                      |
     Then the response status should be 200
@@ -55,8 +55,8 @@ Feature: Basic speed distribution report API
   Scenario: Missing sid is rejected
     When I request speed basic with the following query parameters:
       | class_type[]        | vehicle                   |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-09-27T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | timezone             | America/New_York           |
     Then the response status should be 422
 
@@ -64,8 +64,8 @@ Feature: Basic speed distribution report API
     When I request speed basic with the following query parameters:
       | class_type[]        | vehicle                   |
       | sid                  | site-000                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-09-27T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | timezone             | America/New_York           |
     Then the response status should be 422
 
@@ -73,7 +73,7 @@ Feature: Basic speed distribution report API
     When I request speed basic with the following query parameters:
       | class_type[]        | vehicle                   |
       | sid                  | site-247                  |
-      | timestamp[end]       | 2026-09-27T23:59:59       |
+      | timestamp[end]       | {{END}}       |
       | timezone             | America/New_York           |
     Then the response status should be 422
 
@@ -81,7 +81,7 @@ Feature: Basic speed distribution report API
     When I request speed basic with the following query parameters:
       | class_type[]        | vehicle                   |
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
+      | timestamp[start]     | {{START}}       |
       | timezone             | America/New_York           |
     Then the response status should be 422
 
@@ -89,40 +89,40 @@ Feature: Basic speed distribution report API
     When I request speed basic with the following query parameters:
       | class_type[]        | vehicle                   |
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-09-27T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | timezone             | Not/AZone                    |
     Then the response status should be 422
 
   Scenario: An invalid speed_unit is rejected
     When I request speed basic with the following query parameters:
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-09-27T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | speed_unit           | furlongs                   |
     Then the response status should be 422
 
   Scenario: A single speed_buckets value is rejected
     When I request speed basic with the following query parameters:
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-09-27T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | speed_buckets        | 10                         |
     Then the response status should be 422
 
   Scenario: Non-ascending speed_buckets values are rejected
     When I request speed basic with the following query parameters:
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-09-27T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | speed_buckets        | 15,10                      |
     Then the response status should be 422
 
   Scenario: Negative speed_buckets values are rejected
     When I request speed basic with the following query parameters:
       | sid                  | site-247                  |
-      | timestamp[start]     | 2026-08-22T00:00:00       |
-      | timestamp[end]       | 2026-09-27T23:59:59       |
+      | timestamp[start]     | {{START}}       |
+      | timestamp[end]       | {{END}}       |
       | speed_buckets        | -5,10                      |
     Then the response status should be 422
 
