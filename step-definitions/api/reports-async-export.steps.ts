@@ -57,9 +57,11 @@ function kindOf(name: string): ExportKind {
   return kind;
 }
 
+// rowsHash() can't hold duplicate keys, so an array param (key ending in "[]") takes a
+// comma-separated value that is sent as one query param per value.
 function buildQuery(params: Record<string, string>): string {
   return Object.entries(params)
-    .map(([key, value]) => `${key}=${encodeURIComponent(resolveTestData(value))}`)
+    .flatMap(([key, value]) => (key.endsWith('[]') ? value.split(',') : [value]).map((v) => `${key}=${encodeURIComponent(resolveTestData(v.trim()))}`))
     .join('&');
 }
 
@@ -241,6 +243,13 @@ Then('every exported row should have {string} equal to {string}', function (this
   const index = header.indexOf(column);
   assert.ok(index >= 0, `expected CSV column "${column}"`);
   for (const row of rows) assert.equal(row[index], expected);
+});
+
+Then('every exported row should have {string} starting with {string}', function (this: CustomWorld, column: string, prefix: string) {
+  const { header, rows } = this.storedResponses.exportedRows as { header: string[]; rows: string[][] };
+  const index = header.indexOf(column);
+  assert.ok(index >= 0, `expected CSV column "${column}"`);
+  for (const row of rows) assert.ok(row[index].startsWith(prefix), `expected ${column} to start with ${prefix}, got ${row[index]}`);
 });
 
 Then('every exported time_interval should span {int} minutes', function (this: CustomWorld, minutes: number) {
