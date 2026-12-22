@@ -27,6 +27,8 @@ export const EVENTS_DOWWISE_ENDPOINT = '/v1/reports/events/dowwise';
 export const EVENTS_TIMEWISE_ENDPOINT = '/v1/reports/events/timewise';
 export const EVENTS_SPEEDWISE_ENDPOINT = '/v1/reports/events/speedwise';
 export const AVERAGE_SPEEDS_MOVEMENTWISE_ENDPOINT = '/v1/reports/average_speeds/movementwise';
+export const AVERAGE_SPEEDS_DOWWISE_ENDPOINT = '/v1/reports/average_speeds/dowwise';
+export const OCCUPANCIES_ENDPOINT = '/v1/reports/occupancies';
 
 export function getBaseUrlByFeature(_featureName?: string): string {
   return process.env.BASE_API_URL || '';
